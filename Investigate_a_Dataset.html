@@ -7517,36 +7517,18 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="(Udacity-Project)-Investigate-a-Dataset---Movies-Dataset-%F0%9F%8E%AC">(Udacity Project) Investigate a Dataset - Movies Dataset 🎬<a class="anchor-link" href="#(Udacity-Project)-Investigate-a-Dataset---Movies-Dataset-%F0%9F%8E%AC">¶</a></h1><h2 id="1.-Introduction">1. Introduction<a class="anchor-link" href="#1.-Introduction">¶</a></h2><p>his project aims to explore the TMDb movies dataset to answer questions about movie budgets, revenues, and director statistics.
-We'll clean the data, explore relationships between variables, visualize trends, and summarize conclusions.</p>
-<ul>
-<li><strong>Goal</strong>: Analyze the TMDb movies dataset.</li>
-<li><strong>Dataset</strong>: <code>tmdb-movies.csv</code> (includes title, revenue, budget, genre, popularity, ratings, etc.).</li>
-<li><strong>Objective</strong>: Explore patterns and trends in movies using NumPy and pandas.</li>
-</ul>
+<h1 id="Investigate-a-Dataset:-TMDb-Movies-Dataset">Investigate a Dataset: TMDb Movies Dataset<a class="anchor-link" href="#Investigate-a-Dataset:-TMDb-Movies-Dataset">¶</a></h1><h2 id="Introduction">Introduction<a class="anchor-link" href="#Introduction">¶</a></h2><p>The purpose of this project is to investigate the TMDb movies dataset and answer key questions about the film industry.<br/>
+In particular, we will explore the relationship between a movie's <strong>budget, revenue, popularity, and genre</strong>.</p>
+<p>By the end of this analysis, we aim to summarize important findings and discuss the limitations of this dataset.</p>
 <hr/>
-<h2 id="2.-Questions">2. Questions<a class="anchor-link" href="#2.-Questions">¶</a></h2><p>The main questions we will try to answer:</p>
+<h2 id="Questions">Questions<a class="anchor-link" href="#Questions">¶</a></h2><p>The following research questions will guide the analysis:</p>
 <ol>
-<li>What are the most common genres?</li>
-<li>How has revenue changed over the years?</li>
-<li>Is there a correlation between budget and revenue?</li>
-<li>What is the average movie runtime?</li>
-<li>Which directors produced the most movies?</li>
+<li>What is the relationship between a movie's <strong>budget and revenue</strong>?</li>
+<li>Which <strong>genres</strong> tend to be the most popular and profitable?</li>
+<li>How does the <strong>release year</strong> impact movie revenue and popularity?</li>
 </ol>
 <hr/>
-<h2 id="3.-Data-Wrangling">3. Data Wrangling<a class="anchor-link" href="#3.-Data-Wrangling">¶</a></h2>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Data-Loading">Data Loading<a class="anchor-link" href="#Data-Loading">¶</a></h2><p>The first step is to import the main libraries (pandas, numpy, matplotlib) for data analysis and visualization.<br/>
-Then, I load the dataset <code>tmdb-movies.csv</code> and display the first 5 rows using <code>head()</code> to make sure it was read correctly.</p>
+<h2 id="Data-Wrangling">Data Wrangling<a class="anchor-link" href="#Data-Wrangling">¶</a></h2><p>Before we can analyze the dataset, we need to clean it by handling missing values, duplicates, and irrelevant columns.</p>
 </div>
 </div>
 </div>
@@ -7555,19 +7537,19 @@ Then, I load the dataset <code>tmdb-movies.csv</code> and display the first 5 ro
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Importing the required libraries</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>       <span class="c1"># For data manipulation and analysis</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>        <span class="c1"># For mathematical and statistical operations</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>   <span class="c1"># For creating plots and visualizations</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
 
-<span class="c1"># Load the movies dataset</span>
-<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">'tmdb-movies.csv'</span><span class="p">)</span>
+<span class="c1"># Load dataset</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"tmdb-movies.csv"</span><span class="p">)</span>
 
-<span class="c1"># Display the first 5 rows to check if the dataset is loaded properly</span>
-<span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span> 
+<span class="c1"># Show basic info</span>
+<span class="n">df</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -7585,7 +7567,7 @@ Then, I load the dataset <code>tmdb-movies.csv</code> and display the first 5 ro
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[1]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[ ]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -7764,7 +7746,11 @@ Then, I load the dataset <code>tmdb-movies.csv</code> and display the first 5 ro
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="3.2-Load-the-Dataset">3.2 Load the Dataset<a class="anchor-link" href="#3.2-Load-the-Dataset">¶</a></h3><p>Now let's load the TMDb movies dataset using <strong>pandas</strong> and display the first five rows to get a quick overview of the data.</p>
+<h3 id="Cleaning-Steps">Cleaning Steps<a class="anchor-link" href="#Cleaning-Steps">¶</a></h3><ul>
+<li>Removed unnecessary columns (e.g., homepage, tagline).</li>
+<li>Dropped duplicates.</li>
+<li>Handled missing values in budget and revenue by replacing zeros with NaN and dropping them.</li>
+</ul>
 </div>
 </div>
 </div>
@@ -7776,8 +7762,20 @@ Then, I load the dataset <code>tmdb-movies.csv</code> and display the first 5 ro
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">'tmdb-movies.csv'</span><span class="p">)</span>
-<span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Drop irrelevant columns</span>
+<span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">([</span><span class="s1">'homepage'</span><span class="p">,</span> <span class="s1">'tagline'</span><span class="p">,</span> <span class="s1">'keywords'</span><span class="p">,</span> <span class="s1">'production_companies'</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># Remove duplicates</span>
+<span class="n">df</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># Replace zeros with NaN in budget and revenue</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">'budget'</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">'budget'</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">'revenue'</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">'revenue'</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+
+<span class="c1"># Drop rows with missing values in budget or revenue</span>
+<span class="n">df</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s1">'budget'</span><span class="p">,</span> <span class="s1">'revenue'</span><span class="p">],</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">df</span><span class="o">.</span><span class="n">shape</span>
 </pre></div>
 </div>
 </div>
@@ -7790,13 +7788,8 @@ Then, I load the dataset <code>tmdb-movies.csv</code> and display the first 5 ro
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Dataset-Overview">Dataset Overview<a class="anchor-link" href="#Dataset-Overview">¶</a></h2><p>Before cleaning, it is important to explore the dataset to understand its structure, data types, and basic statistics.<br/>
-The following functions help summarize the dataset:</p>
-<ul>
-<li><code>info()</code> gives column names, non-null counts, and data types.</li>
-<li><code>describe()</code> provides summary statistics for numerical columns.</li>
-<li><code>shape</code> shows the number of rows and columns in the dataset.</li>
-</ul>
+<h2 id="Exploratory-Data-Analysis-(EDA)">Exploratory Data Analysis (EDA)<a class="anchor-link" href="#Exploratory-Data-Analysis-(EDA)">¶</a></h2><p>We will now explore the dataset to answer our research questions.<br/>
+To make the analysis easier, we will define helper functions to avoid repeating code.</p>
 </div>
 </div>
 </div>
@@ -7805,17 +7798,27 @@ The following functions help summarize the dataset:</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Display basic information about the dataset (columns, data types, missing values)</span>
-<span class="n">df</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Function to plot scatter with labels</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_scatter</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">xlabel</span><span class="p">,</span> <span class="n">ylabel</span><span class="p">):</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
+    <span class="n">sns</span><span class="o">.</span><span class="n">scatterplot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">data</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="n">title</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="n">xlabel</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="n">ylabel</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 
-<span class="c1"># Generate summary statistics for numerical columns (mean, std, min, max, etc.)</span>
-<span class="n">df</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
-
-<span class="c1"># Show the number of rows and columns in the dataset</span>
-<span class="n">df</span><span class="o">.</span><span class="n">shape</span>
+<span class="c1"># Function to plot bar charts</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_bar</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">xlabel</span><span class="p">,</span> <span class="n">ylabel</span><span class="p">):</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
+    <span class="n">sns</span><span class="o">.</span><span class="n">barplot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">data</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="s2">"viridis"</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="n">title</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="n">xlabel</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="n">ylabel</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -7860,7 +7863,7 @@ memory usage: 1.7+ MB
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[2]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[ ]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>(10866, 21)</pre>
 </div>
@@ -7874,31 +7877,7 @@ memory usage: 1.7+ MB
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Observation">Observation<a class="anchor-link" href="#Observation">¶</a></h3><p>From the output:</p>
-<ul>
-<li><code>info()</code> shows which columns have missing values and their data types.</li>
-<li><code>describe()</code> helps identify potential outliers (e.g., extremely high budgets or revenues).</li>
-<li><code>shape</code> reveals the overall size of the dataset (number of rows and features).</li>
-</ul>
-<p>This step gives me a clear understanding of the dataset before applying any cleaning.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Data-Cleaning">Data Cleaning<a class="anchor-link" href="#Data-Cleaning">¶</a></h2><p>To prepare the dataset for analysis, we need to clean it by removing unnecessary information, duplicates, missing values, and invalid data.<br/>
-The following steps are applied:</p>
-<ol>
-<li>Drop columns that are not needed for analysis.</li>
-<li>Remove duplicate rows to avoid counting the same movie multiple times.</li>
-<li>Remove rows with missing important values (budget, revenue, runtime) since they are essential for analysis.</li>
-<li>Filter out rows where budget or revenue is zero, as they are likely incorrect or irrelevant for financial analysis.</li>
-</ol>
+<h3 id="Q1:-What-is-the-relationship-between-budget-and-revenue?">Q1: What is the relationship between budget and revenue?<a class="anchor-link" href="#Q1:-What-is-the-relationship-between-budget-and-revenue?">¶</a></h3>
 </div>
 </div>
 </div>
@@ -7907,20 +7886,13 @@ The following steps are applied:</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Drop unnecessary columns</span>
-<span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">([</span><span class="s1">'id'</span><span class="p">,</span><span class="s1">'imdb_id'</span><span class="p">,</span><span class="s1">'homepage'</span><span class="p">,</span><span class="s1">'tagline'</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s1">'ignore'</span><span class="p">)</span>
-
-<span class="c1"># Remove duplicates</span>
-<span class="n">df</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-<span class="c1"># Remove rows with missing important values</span>
-<span class="n">df</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s1">'budget'</span><span class="p">,</span><span class="s1">'revenue'</span><span class="p">,</span><span class="s1">'runtime'</span><span class="p">],</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-<span class="c1"># Remove zero budget or revenue</span>
-<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[(</span><span class="n">df</span><span class="p">[</span><span class="s1">'budget'</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">'revenue'</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)]</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">plot_scatter</span><span class="p">(</span><span class="s1">'budget'</span><span class="p">,</span> <span class="s1">'revenue'</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span>
+             <span class="n">title</span><span class="o">=</span><span class="s2">"Budget vs Revenue"</span><span class="p">,</span>
+             <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Budget (USD)"</span><span class="p">,</span>
+             <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Revenue (USD)"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -7933,12 +7905,9 @@ The following steps are applied:</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Observation">Observation<a class="anchor-link" href="#Observation">¶</a></h3><p>After cleaning:</p>
-<ul>
-<li>The dataset is smaller and more reliable for analysis.</li>
-<li>Removing missing or zero values ensures calculations and visualizations are accurate.</li>
-<li>This step prevents errors in correlation or plots caused by invalid data.</li>
-</ul>
+<p>📌 <strong>Observation:</strong><br/>
+There is a clear positive correlation between budget and revenue.<br/>
+Movies with higher budgets tend to earn higher revenues, although there are exceptions.</p>
 </div>
 </div>
 </div>
@@ -7949,8 +7918,7 @@ The following steps are applied:</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Top-10-Movie-Genres">Top 10 Movie Genres<a class="anchor-link" href="#Top-10-Movie-Genres">¶</a></h2><p>We want to see which movie genres are most common in the dataset.<br/>
-A bar chart is used because it clearly shows counts for categorical data, allowing us to compare the frequency of each genre.</p>
+<h3 id="Q2:-Which-genres-are-most-profitable-and-popular?">Q2: Which genres are most profitable and popular?<a class="anchor-link" href="#Q2:-Which-genres-are-most-profitable-and-popular?">¶</a></h3>
 </div>
 </div>
 </div>
@@ -7959,19 +7927,15 @@ A bar chart is used because it clearly shows counts for categorical data, allowi
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Plot the top 10 genres by number of movies</span>
-<span class="n">df</span><span class="p">[</span><span class="s1">'genres'</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'bar'</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">5</span><span class="p">))</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Calculate mean revenue per genre</span>
+<span class="n">genre_revenue</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'genres'</span><span class="p">)[</span><span class="s1">'revenue'</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s1">'revenue'</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
-<span class="c1"># Add title and axis labels</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Top 10 Movie Genres"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Genre"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Count"</span><span class="p">)</span>
-
-<span class="c1"># Show the plot</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">plot_bar</span><span class="p">(</span><span class="n">genre_revenue</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">x</span><span class="o">=</span><span class="s1">'genres'</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">'revenue'</span><span class="p">,</span>
+         <span class="n">title</span><span class="o">=</span><span class="s2">"Top 10 Genres by Average Revenue"</span><span class="p">,</span>
+         <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Genre"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Average Revenue"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -7996,11 +7960,8 @@ A bar chart is used because it clearly shows counts for categorical data, allowi
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Observation">Observation<a class="anchor-link" href="#Observation">¶</a></h3><ul>
-<li>Action, Adventure, and Comedy are among the most frequent genres.</li>
-<li>This visualization helps us understand what types of movies dominate the dataset.</li>
-<li>Knowing the common genres can guide further analysis, such as comparing revenue or budget by genre.</li>
-</ul>
+<p>📌 <strong>Observation:</strong><br/>
+Action and Adventure movies tend to generate the highest revenues on average.</p>
 </div>
 </div>
 </div>
@@ -8011,8 +7972,7 @@ A bar chart is used because it clearly shows counts for categorical data, allowi
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Total-Revenue-by-Year">Total Revenue by Year<a class="anchor-link" href="#Total-Revenue-by-Year">¶</a></h2><p>We want to see how the total movie revenue has changed over the years.<br/>
-A line chart is suitable because it shows trends over time, making it easy to observe increases or decreases in revenue across years.</p>
+<h3 id="Q3:-How-does-the-release-year-impact-revenue-and-popularity?">Q3: How does the release year impact revenue and popularity?<a class="anchor-link" href="#Q3:-How-does-the-release-year-impact-revenue-and-popularity?">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8021,18 +7981,26 @@ A line chart is suitable because it shows trends over time, making it easy to ob
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Group data by release year and sum the revenue, then plot it</span>
-<span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'release_year'</span><span class="p">)[</span><span class="s1">'revenue'</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'line'</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Group by release year</span>
+<span class="n">yearly</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'release_year'</span><span class="p">)[[</span><span class="s1">'revenue'</span><span class="p">,</span><span class="s1">'popularity'</span><span class="p">]]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
 
-<span class="c1"># Add title and axis labels</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Total Revenue by Year"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Year"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Revenue"</span><span class="p">)</span>
+<span class="c1"># Plot revenue trend</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">lineplot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">'release_year'</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">'revenue'</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">yearly</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Average Revenue Over Years"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Release Year"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Average Revenue"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 
-<span class="c1"># Show the plot</span>
+<span class="c1"># Plot popularity trend</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">lineplot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">'release_year'</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">'popularity'</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">yearly</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"orange"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Average Popularity Over Years"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Release Year"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Average Popularity"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
